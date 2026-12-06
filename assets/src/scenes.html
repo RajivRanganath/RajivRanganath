@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- Source for the README images. assets/src/render.mjs opens this with ?scene=...&theme=...
+     and calls seek(t) frame by frame. Every number here comes from the linked repo READMEs. -->
+<meta charset="utf-8">
+<style>
+:root{--bg:#f1f2f4;--ink:#0e1116;--mute:#5b6270;--line:#cfd3da;--acc:#ff4f1a}
+.dark{--bg:#0d1014;--ink:#eceef1;--mute:#8a919c;--line:#2a3038;--acc:#ff5a26}
+*{margin:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#s{position:relative;width:1280px;overflow:hidden;background:var(--bg)}
+.d{font-family:"Avenir Next Condensed","Avenir Next",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:.86}
+.m{font-family:"SF Mono",Menlo,monospace}
+.abs{position:absolute}
+svg text{font-family:"SF Mono",Menlo,monospace}
+</style>
+<body><div id="s"></div>
+<script>
+const q = new URLSearchParams(location.search);
+document.body.className = q.get('theme') === 'dark' ? 'dark' : '';
+const S = document.getElementById('s');
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const span = (t, a, b) => ease((t - a) / (b - a));
+const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
+const el = (html) => { S.insertAdjacentHTML('beforeend', html); return S.lastElementChild; };
+
+// shared left column for project rows: name, sentence, big number, caption
+function textBlock({ name, line, num, cap }) {
+  el(`<div class="abs d" id="nm" style="left:56px;top:50px;font-size:76px">${name}</div>`);
+  el(`<div class="abs" id="ln" style="left:58px;top:128px;width:500px;font-size:21px;line-height:1.38;color:var(--mute)">${line}</div>`);
+  el(`<div class="abs d" id="num" style="left:54px;top:240px;font-size:128px;color:var(--acc)">${num}</div>`);
+  el(`<div class="abs m" id="cap" style="left:58px;top:360px;width:520px;font-size:17px;line-height:1.5;color:var(--mute)">${cap}</div>`);
+}
+function revealText(t) {
+  [['nm', 0], ['ln', .12], ['num', .24], ['cap', .36]].forEach(([id, d]) => {
+    const k = span(t, d, d + .5), e = document.getElementById(id);
+    if (e) { e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 14}px)`; }
+  });
+}
+// grid of unit squares/dots: returns array of elements
+function units({ n, cols, x, y, size, gap, round }) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const c = i % cols, r = Math.floor(i / cols);
+    out.push(el(`<div class="abs" style="left:${x + c * (size + gap)}px;top:${y + r * (size + gap)}px;width:${size}px;height:${size}px;border:2px solid var(--line);${round ? 'border-radius:50%' : ''}"></div>`));
+  }
+  return out;
+}
+const fill = (u, color) => { u.style.background = color; u.style.borderColor = color; };
+const hollow = u => { u.style.background = 'transparent'; u.style.borderColor = css('--line'); };
+
+const scenes = {
+  hero: { h: 640, dur: 4.2, build() {
+    el(`<div class="abs d" id="n1" style="left:52px;top:78px;font-size:122px">RAJIV</div>`);
+    el(`<div class="abs d" id="n2" style="left:52px;top:184px;font-size:122px">RANGANATH</div>`);
+    el(`<div class="abs" style="left:56px;top:84px;width:14px;height:14px;background:var(--acc);display:none"></div>`);
+    el(`<div class="abs" id="tag" style="left:58px;top:340px;width:560px;font-size:30px;line-height:1.25;font-weight:500">I build AI systems and make them prove their answers.</div>`);
+    el(`<div class="abs m" id="who" style="left:58px;top:448px;font-size:17px;line-height:1.7;color:var(--mute)">SDE intern at IDEN Systems<br>Final-year CS, Bengaluru, graduating May 2027<br>Open to SDE, forward-deployed and AI roles</div>`);
+    // chart: QMIX minus default threshold rule, by network size (FinalYearProject-MARL README)
+    const P = [[4, -44.9], [8, -4.2], [16, 10.3], [32, 47.1, 37.3, 56.8], [64, 114.4, 92.7, 136.0]];
+    const X = n => 760 + (Math.log2(n) - 2) * 112, Y = v => 418 - v * 2.25;
+    const pts = P.map(p => `${X(p[0])},${Y(p[1])}`).join(' ');
+    el(`<svg class="abs" style="left:0;top:0" width="1280" height="640">
+      <text id="ct" x="724" y="78" font-size="16" fill="var(--mute)">QMIX minus the default rule, reward per day</text>
+      <line x1="724" y1="${Y(0)}" x2="1240" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 6"/>
+      <text x="1240" y="${Y(0) + 26}" font-size="13" fill="var(--mute)" text-anchor="end">rule = 0</text>
+      ${P.map(p => `<text x="${X(p[0])}" y="582" font-size="14" fill="var(--mute)" text-anchor="middle">${p[0]}</text>`).join('')}
+      <text x="724" y="612" font-size="13" fill="var(--mute)">sensors in the network</text>
+      ${P.filter(p => p[2]).map((p, i) => `<line class="ci" x1="${X(p[0])}" x2="${X(p[0])}" y1="${Y(p[2])}" y2="${Y(p[3])}" stroke="var(--acc)" stroke-width="10" stroke-opacity=".25"/>`).join('')}
+      <polyline id="pl" points="${pts}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+      ${P.map((p, i) => `<circle class="pt" cx="${X(p[0])}" cy="${Y(p[1])}" r="${p[1] > 0 ? 9 : 7}" fill="${p[1] > 0 ? 'var(--acc)' : 'var(--bg)'}" stroke="${p[1] > 0 ? 'var(--acc)' : 'var(--ink)'}" stroke-width="3"/>
+        <text class="pv" x="${X(p[0]) + (p[1] > 0 ? -16 : 16)}" y="${Y(p[1]) + (p[1] > 0 ? -16 : 30)}" font-size="${p[1] > 40 ? 22 : 15}" font-weight="700" text-anchor="${p[1] > 0 ? 'end' : 'start'}" fill="${p[1] > 0 ? 'var(--acc)' : 'var(--mute)'}">${p[1] > 0 ? '+' : ''}${p[1]}</text>`).join('')}
+      <text id="foot" x="1086" y="${Y(47.1) + 34}" font-size="12" fill="var(--mute)">30 of 30 seeds</text>
+    </svg>`);
+    const pl = document.getElementById('pl'); this.L = pl.getTotalLength(); pl.style.strokeDasharray = this.L;
+    this.seg = P.map((p, i) => i / (P.length - 1));
+  }, seek(t) {
+    [['n1', 0], ['n2', .1], ['tag', .35], ['who', .5]].forEach(([id, d]) => {
+      const k = span(t, d, d + .6), e = document.getElementById(id);
+      e.style.opacity = k; e.style.clipPath = `inset(0 0 ${(1 - k) * 100}% 0)`; e.style.transform = `translateY(${(1 - k) * 18}px)`;
+    });
+    const k = span(t, .8, 3.0);
+    document.getElementById('pl').style.strokeDashoffset = this.L * (1 - k);
+    document.querySelectorAll('.pt,.pv').forEach((c, j) => { const i = j >> 1, on = clamp((k - this.seg[i]) * 12 + 1); c.style.opacity = on; });
+    document.querySelectorAll('.ci').forEach((c, i) => c.style.opacity = clamp((k - this.seg[3 + i]) * 12 + 1));
+    document.getElementById('foot').style.opacity = clamp((k - .76) * 10);
+    document.getElementById('ct').style.opacity = span(t, .6, 1.1);
+  } },
+
+  ledger: { h: 440, dur: 5.6, build() {
+    textBlock({ name: 'LedgerGuard', line: 'AI proposes fixes for payment mismatches. An Evidence Gate has to prove each one first.', num: '25', cap: 'wrong cases that got closed, out of 30<br>synthetic attempts (25 without the gate)' });
+    el(`<div class="abs m" id="lab" style="left:640px;top:70px;font-size:17px;color:var(--mute)"></div>`);
+    this.u = units({ n: 30, cols: 10, x: 640, y: 120, size: 50, gap: 10 });
+    el(`<div class="abs m" style="left:640px;top:330px;font-size:16px;line-height:1.6;color:var(--mute)">each square is one attempt to close a wrong-linkage case<br>synthetic data, 5 AI investigators x 6 cases</div>`);
+  }, seek(t) {
+    revealText(t);
+    const gate = t > 3.0, lab = document.getElementById('lab'), num = document.getElementById('num');
+    lab.innerHTML = gate ? 'WITH THE EVIDENCE GATE: 0 closed' : 'WITHOUT THE GATE: 25 would close';
+    lab.style.color = gate ? css('--ink') : css('--mute');
+    // 25 of 30 would close (orange); 5 held anyway. With the gate all 30 are held.
+    let shown = 0;
+    this.u.forEach((u, i) => {
+      const bad = i % 6 !== 5, k = (t - .6 - i * .06);
+      if (!gate) { if (k > 0 && bad) { fill(u, css('--acc')); shown++; } else hollow(u); u.style.transform = ''; }
+      else { const g = clamp((t - 3.0 - i * .025) * 6); if (bad && g < 1) fill(u, css('--acc')); else fill(u, css('--line')); u.style.opacity = 1; }
+    });
+    num.textContent = gate ? (t > 3.9 ? '0' : String(Math.round(25 * (1 - clamp((t - 3.0) / .9))))) : String(shown);
+  } },
+
+  handover: { h: 440, dur: 4.4, build() {
+    textBlock({ name: 'Cold Handover', line: 'Can a fresh AI agent take over my project from only the code and docs, with nobody to ask?', num: '0/20', cap: 'attempts passed checks the agent<br>could not see' });
+    const tasks = ['T1 reproduce the benchmark', 'T2 fix a specified bug', 'T3 add a held-out feature', 'T4 fix a bug from a vague report'];
+    this.u = [];
+    tasks.forEach((name, r) => {
+      el(`<div class="abs m" style="left:640px;top:${88 + r * 76}px;font-size:15px;color:var(--mute)">${name}</div>`);
+      for (let c = 0; c < 5; c++) this.u.push(el(`<div class="abs" style="left:${640 + c * 62}px;top:${110 + r * 76}px;width:52px;height:40px;border:2px solid var(--line)"></div>`));
+    });
+    el(`<div class="abs m" style="left:960px;top:112px;width:290px;font-size:16px;line-height:1.6;color:var(--mute)">5 fresh attempts per task<br>no memory, no web, no help<br>67 original tests kept passing</div>`);
+  }, seek(t) {
+    revealText(t);
+    let n = 0;
+    this.u.forEach((u, i) => { if (t > .7 + i * .11) { fill(u, css('--acc')); n++; } else hollow(u); });
+    document.getElementById('num').textContent = n + '/20';
+  } },
+
+  orbit: { h: 440, dur: 4.4, build() {
+    textBlock({ name: 'Orbit Guard', line: 'Tracks space debris from noisy radar returns: GNN and JPDA association, EKF orbit fits, SGP4.', num: '+6.7', cap: 'points better matching with JPDA in heavy clutter<br>95% CI 5.9 to 7.4, seeded rerun' });
+    this.u = units({ n: 95, cols: 19, x: 640, y: 110, size: 22, gap: 10, round: true });
+    el(`<div class="abs m" style="left:640px;top:290px;width:590px;font-size:16px;line-height:1.6;color:var(--mute)">each dot is one seed: 8 objects, 15 ghosts a frame<br><span style="color:var(--acc)">orange</span>: JPDA matched better (94 of 95)</div>`);
+  }, seek(t) {
+    revealText(t);
+    this.u.forEach((u, i) => { if (t > .6 + i * .022) { i === 61 ? fill(u, css('--mute')) : fill(u, css('--acc')); } else hollow(u); });
+  } },
+
+  recall: { h: 440, dur: 4.2, build() {
+    textBlock({ name: 'RecallRelay', line: 'Recall refunds that survive a lost payment response. AI reads labels, a person approves.', num: '20/22', cap: 'label fields read correctly on unseen photos<br>no unaffected unit was ever made eligible' });
+    this.u = units({ n: 22, cols: 11, x: 640, y: 130, size: 44, gap: 10 });
+    el(`<div class="abs m" style="left:640px;top:250px;width:590px;font-size:16px;line-height:1.6;color:var(--mute)">each square is one identifier on a label photo it had never seen<br>references were frozen before the run</div>`);
+  }, seek(t) {
+    revealText(t);
+    this.u.forEach((u, i) => { const miss = i === 9 || i === 17; if (t > .6 + i * .07) { miss ? (hollow(u), u.style.borderColor = css('--mute'), u.style.borderStyle = 'dashed') : fill(u, css('--acc')); } else { hollow(u); u.style.borderStyle = 'solid'; } });
+  } },
+};
+
+const sc = scenes[q.get('scene') || 'hero'];
+S.style.height = sc.h + 'px';
+sc.build();
+window.DUR = sc.dur; window.H = sc.h;
+window.seek = t => sc.seek(t);
+seek(q.has('t') ? +q.get('t') : sc.dur);
+</script>

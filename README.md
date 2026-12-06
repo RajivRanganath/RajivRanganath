@@ -1,31 +1,50 @@
-<a href="https://rajivranganath.github.io"><img src="assets/header.svg" width="100%" alt="Rajiv Ranganath. AI engineer in Bengaluru. I build AI systems, then check whether they actually work."></a>
+<a href="https://github.com/RajivRanganath/FinalYearProject-MARL">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.gif">
+  <img src="assets/hero-light.gif" width="100%" alt="Rajiv Ranganath. I build AI systems and make them prove their answers. Chart: QMIX minus the default rule goes -44.9, -4.2, +10.3, +47.1, +114.4 at 4, 8, 16, 32, 64 sensors.">
+</picture>
+</a>
 
-<p align="center">
-  <a href="https://rajivranganath.github.io"><img src="https://img.shields.io/badge/portfolio-rajivranganath.github.io-ff6b5e?style=for-the-badge&labelColor=131413" alt="Portfolio"></a>
-  <a href="https://rajivranganath.github.io/cold-handover/"><img src="https://img.shields.io/badge/live_demo-cold_handover-ecece7?style=for-the-badge&labelColor=131413" alt="Cold Handover live demo"></a>
-</p>
+**[Portfolio](https://rajivranganath.github.io)** &nbsp;&nbsp; **[LinkedIn](https://www.linkedin.com/in/rajiv-ranganath-8b0bb1285)** &nbsp;&nbsp; **[Email](mailto:rajivranganath3@gmail.com)** &nbsp;&nbsp; **[Resume](https://rajivranganath.github.io/resume.pdf)**
 
-<p align="center">
-  <a href="https://github.com/RajivRanganath/FinalYearProject-MARL"><img src="assets/marl.svg" width="49%" alt="FinalYearProject-MARL: QMIX beats the best rule by 47.1 at 32 nodes"></a>
-  <a href="https://github.com/RajivRanganath/ledgerguard"><img src="assets/ledgerguard.svg" width="49%" alt="LedgerGuard: wrong auto-closes cut from 25 of 30 to 0"></a>
-  <a href="https://github.com/RajivRanganath/cold-handover"><img src="assets/handover.svg" width="49%" alt="Cold Handover: 20 of 20 attempts passed hidden checks"></a>
-  <a href="https://github.com/RajivRanganath/recallrelay"><img src="assets/recallrelay.svg" width="49%" alt="RecallRelay: 20 of 22 label fields read right on unseen photos"></a>
-  <a href="https://github.com/RajivRanganath/Short-Arc-Space-Object-Tracking"><img src="assets/orbit.svg" width="49%" alt="Orbit Guard: JPDA beats GNN by 6.7 points in heavy clutter"></a>
-  <a href="https://github.com/RajivRanganath/Agent_assignment"><img src="assets/console.svg" width="49%" alt="Agent Console: no duplicate frames under chaos"></a>
-</p>
+<sub>Chart: QMIX against the default threshold rule in my preregistered scaling study. Against a rule tuned per network size, it wins at 16 sensors, ties at 32 and loses at 64. Both results are in the repo.</sub>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-131413?style=flat-square&logo=python&logoColor=ff6b5e">
-  <img src="https://img.shields.io/badge/PyTorch-131413?style=flat-square&logo=pytorch&logoColor=ff6b5e">
-  <img src="https://img.shields.io/badge/FastAPI-131413?style=flat-square&logo=fastapi&logoColor=ff6b5e">
-  <img src="https://img.shields.io/badge/TypeScript-131413?style=flat-square&logo=typescript&logoColor=ff6b5e">
-  <img src="https://img.shields.io/badge/Next.js-131413?style=flat-square&logo=nextdotjs&logoColor=ff6b5e">
-  <img src="https://img.shields.io/badge/PostgreSQL-131413?style=flat-square&logo=postgresql&logoColor=ff6b5e">
-  <img src="https://img.shields.io/badge/Docker-131413?style=flat-square&logo=docker&logoColor=ff6b5e">
-  <img src="https://img.shields.io/badge/AWS-131413?style=flat-square&logo=amazonwebservices&logoColor=ff6b5e">
-</p>
+<br>
 
-<p align="center"><sub>
-SDE intern at IDEN Systems · previously AI research intern at IIT Kharagpur<br>
-Also: <a href="https://github.com/RajivRanganath/agencydesk">agencydesk</a> · <a href="https://github.com/RajivRanganath/RPA-project">RPA-project</a> · <a href="https://github.com/RajivRanganath/resume_extractor">resume_extractor</a> · <a href="https://github.com/RajivRanganath/composio-100-app-toolkit-research">composio research</a> · <a href="https://github.com/RajivRanganath/NLP-Project">NLP-Project</a>
-</sub></p>
+Every square and dot below is one real run from the linked repo.
+
+<a href="https://github.com/RajivRanganath/ledgerguard">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ledger-dark.gif">
+  <img src="assets/ledger-light.gif" width="100%" alt="LedgerGuard: without the Evidence Gate, AI investigators would close 25 of 30 wrong cases; with it, 0.">
+</picture>
+</a>
+
+<a href="https://github.com/RajivRanganath/cold-handover">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/handover-dark.gif">
+  <img src="assets/handover-light.gif" width="100%" alt="Cold Handover: a fresh AI agent passed hidden checks on 20 of 20 attempts across 4 tasks.">
+</picture>
+</a>
+
+<a href="https://github.com/RajivRanganath/Short-Arc-Space-Object-Tracking">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/orbit-dark.gif">
+  <img src="assets/orbit-light.gif" width="100%" alt="Orbit Guard: JPDA beats GNN by 6.7 points in heavy clutter and matched better on 94 of 95 seeds.">
+</picture>
+</a>
+
+<a href="https://github.com/RajivRanganath/recallrelay">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/recall-dark.gif">
+  <img src="assets/recall-light.gif" width="100%" alt="RecallRelay: 20 of 22 label fields read correctly on unseen photos.">
+</picture>
+</a>
+
+<br>
+
+**Also:** [Agent Console](https://github.com/RajivRanganath/Agent_assignment) (WebSocket streams that resume in order) &nbsp; [agencydesk](https://github.com/RajivRanganath/agencydesk) &nbsp; [RPA-project](https://github.com/RajivRanganath/RPA-project) &nbsp; [resume_extractor](https://github.com/RajivRanganath/resume_extractor) &nbsp; [100-app research](https://github.com/RajivRanganath/composio-100-app-toolkit-research)
+
+**Works in:** Python, PyTorch, FastAPI, PostgreSQL, TypeScript, Next.js, Docker, basic AWS
+
+<sub>SDE intern at IDEN Systems. Previously AI research intern at IIT Kharagpur. These images are rendered from [assets/src](assets/src).</sub>
