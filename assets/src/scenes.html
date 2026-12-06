@@ -61,16 +61,16 @@ const scenes = {
     const X = n => 760 + (Math.log2(n) - 2) * 112, Y = v => 418 - v * 2.25;
     const pts = P.map(p => `${X(p[0])},${Y(p[1])}`).join(' ');
     el(`<svg class="abs" style="left:0;top:0" width="1280" height="640">
-      <text id="ct" x="724" y="78" font-size="16" fill="var(--mute)">QMIX minus the default rule, reward per day</text>
+      <text id="ct" x="724" y="78" font-size="16" fill="var(--mute)">Learned QMIX minus a fixed rule, reward per day</text>
       <line x1="724" y1="${Y(0)}" x2="1240" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 6"/>
-      <text x="1240" y="${Y(0) + 26}" font-size="13" fill="var(--mute)" text-anchor="end">rule = 0</text>
+      <text x="1240" y="${Y(0) + 26}" font-size="13" fill="var(--mute)" text-anchor="end">fixed rule</text>
       ${P.map(p => `<text x="${X(p[0])}" y="582" font-size="14" fill="var(--mute)" text-anchor="middle">${p[0]}</text>`).join('')}
       <text x="724" y="612" font-size="13" fill="var(--mute)">sensors in the network</text>
       ${P.filter(p => p[2]).map((p, i) => `<line class="ci" x1="${X(p[0])}" x2="${X(p[0])}" y1="${Y(p[2])}" y2="${Y(p[3])}" stroke="var(--acc)" stroke-width="10" stroke-opacity=".25"/>`).join('')}
       <polyline id="pl" points="${pts}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
       ${P.map((p, i) => `<circle class="pt" cx="${X(p[0])}" cy="${Y(p[1])}" r="${p[1] > 0 ? 9 : 7}" fill="${p[1] > 0 ? 'var(--acc)' : 'var(--bg)'}" stroke="${p[1] > 0 ? 'var(--acc)' : 'var(--ink)'}" stroke-width="3"/>
         <text class="pv" x="${X(p[0]) + (p[1] > 0 ? -16 : 16)}" y="${Y(p[1]) + (p[1] > 0 ? -16 : 30)}" font-size="${p[1] > 40 ? 22 : 15}" font-weight="700" text-anchor="${p[1] > 0 ? 'end' : 'start'}" fill="${p[1] > 0 ? 'var(--acc)' : 'var(--mute)'}">${p[1] > 0 ? '+' : ''}${p[1]}</text>`).join('')}
-      <text id="foot" x="1086" y="${Y(47.1) + 34}" font-size="12" fill="var(--mute)">30 of 30 seeds</text>
+      <text id="foot" x="1086" y="${Y(47.1) + 34}" font-size="12" fill="var(--mute)">ahead on all 30 test days</text>
     </svg>`);
     const pl = document.getElementById('pl'); this.L = pl.getTotalLength(); pl.style.strokeDasharray = this.L;
     this.seg = P.map((p, i) => i / (P.length - 1));
@@ -87,15 +87,15 @@ const scenes = {
     document.getElementById('ct').style.opacity = span(t, .6, 1.1);
   } },
 
-  ledger: { h: 440, dur: 5.6, build() {
-    textBlock({ name: 'LedgerGuard', line: 'AI proposes fixes for payment mismatches. An Evidence Gate has to prove each one first.', num: '25', cap: 'wrong cases that got closed, out of 30<br>synthetic attempts (25 without the gate)' });
+  ledger: { h: 470, dur: 5.6, build() {
+    textBlock({ name: 'LedgerGuard', line: 'AI suggests which payment explains a mismatch. A checker has to prove it before the case closes.', num: '25', cap: 'wrong cases closed out of 30 tries<br>(without the checker: 25)' });
     el(`<div class="abs m" id="lab" style="left:640px;top:70px;font-size:17px;color:var(--mute)"></div>`);
     this.u = units({ n: 30, cols: 10, x: 640, y: 120, size: 50, gap: 10 });
-    el(`<div class="abs m" style="left:640px;top:330px;font-size:16px;line-height:1.6;color:var(--mute)">each square is one attempt to close a wrong-linkage case<br>synthetic data, 5 AI investigators x 6 cases</div>`);
+    el(`<div class="abs m" style="left:640px;top:330px;font-size:16px;line-height:1.6;color:var(--mute)">each square is one AI try at closing a case where<br>the refund belonged to a different customer<br>(synthetic test data, 5 AI models x 6 cases)</div>`);
   }, seek(t) {
     revealText(t);
     const gate = t > 3.0, lab = document.getElementById('lab'), num = document.getElementById('num');
-    lab.innerHTML = gate ? 'WITH THE EVIDENCE GATE: 0 closed' : 'WITHOUT THE GATE: 25 would close';
+    lab.innerHTML = gate ? 'WITH THE CHECKER: 0 closed' : 'WITHOUT THE CHECKER: 25 wrong cases closed';
     lab.style.color = gate ? css('--ink') : css('--mute');
     // 25 of 30 would close (orange); 5 held anyway. With the gate all 30 are held.
     let shown = 0;
@@ -107,8 +107,8 @@ const scenes = {
     num.textContent = gate ? (t > 3.9 ? '0' : String(Math.round(25 * (1 - clamp((t - 3.0) / .9))))) : String(shown);
   } },
 
-  handover: { h: 440, dur: 4.4, build() {
-    textBlock({ name: 'Cold Handover', line: 'Can a fresh AI agent take over my project from only the code and docs, with nobody to ask?', num: '0/20', cap: 'attempts passed checks the agent<br>could not see' });
+  handover: { h: 470, dur: 4.4, build() {
+    textBlock({ name: 'Cold Handover', line: 'Can a fresh AI agent take over my project from only the code and docs, with nobody to ask?', num: '0/20', cap: 'tries where a brand-new AI agent finished<br>the task and passed my hidden tests' });
     const tasks = ['T1 reproduce the benchmark', 'T2 fix a specified bug', 'T3 add a held-out feature', 'T4 fix a bug from a vague report'];
     this.u = [];
     tasks.forEach((name, r) => {
@@ -123,22 +123,22 @@ const scenes = {
     document.getElementById('num').textContent = n + '/20';
   } },
 
-  orbit: { h: 440, dur: 4.4, build() {
-    textBlock({ name: 'Orbit Guard', line: 'Tracks space debris from noisy radar returns: GNN and JPDA association, EKF orbit fits, SGP4.', num: '+6.7', cap: 'points better matching with JPDA in heavy clutter<br>95% CI 5.9 to 7.4, seeded rerun' });
+  orbit: { h: 470, dur: 4.4, build() {
+    textBlock({ name: 'Orbit Guard', line: 'Tracks space debris from noisy radar data and warns before two objects get too close.', num: '+6.7', cap: 'points more radar returns linked to a track than<br>the standard method (GNN) in heavy clutter.<br>Half were fake blips, so not yet a clear win.' });
     this.u = units({ n: 95, cols: 19, x: 640, y: 110, size: 22, gap: 10, round: true });
-    el(`<div class="abs m" style="left:640px;top:290px;width:590px;font-size:16px;line-height:1.6;color:var(--mute)">each dot is one seed: 8 objects, 15 ghosts a frame<br><span style="color:var(--acc)">orange</span>: JPDA matched better (94 of 95)</div>`);
+    el(`<div class="abs m" style="left:640px;top:290px;width:590px;font-size:16px;line-height:1.6;color:var(--mute)">each dot is one seeded run: 8 objects plus<br>15 fake blips per frame<br><span style="color:var(--acc)">orange</span>: JPDA linked more returns (94 of 95)</div>`);
   }, seek(t) {
     revealText(t);
     this.u.forEach((u, i) => { if (t > .6 + i * .022) { i === 61 ? fill(u, css('--mute')) : fill(u, css('--acc')); } else hollow(u); });
   } },
 
-  recall: { h: 440, dur: 4.2, build() {
-    textBlock({ name: 'RecallRelay', line: 'Recall refunds that survive a lost payment response. AI reads labels, a person approves.', num: '20/22', cap: 'label fields read correctly on unseen photos<br>no unaffected unit was ever made eligible' });
-    this.u = units({ n: 22, cols: 11, x: 640, y: 130, size: 44, gap: 10 });
-    el(`<div class="abs m" style="left:640px;top:250px;width:590px;font-size:16px;line-height:1.6;color:var(--mute)">each square is one identifier on a label photo it had never seen<br>references were frozen before the run</div>`);
+  recall: { h: 470, dur: 4.2, build() {
+    textBlock({ name: 'RecallRelay', line: 'Customers photo a recalled product label. AI reads the code, rules decide, a person approves.', num: '0', cap: 'refunds approved for products outside the recall,<br>across 12 label photos it had never seen' });
+    this.u = units({ n: 12, cols: 6, x: 640, y: 110, size: 76, gap: 12 });
+    el(`<div class="abs m" style="left:640px;top:300px;width:590px;font-size:16px;line-height:1.6;color:var(--mute)">each square is one new photo. It misread 2 of 22<br>product codes, but neither led to a wrong refund</div>`);
   }, seek(t) {
     revealText(t);
-    this.u.forEach((u, i) => { const miss = i === 9 || i === 17; if (t > .6 + i * .07) { miss ? (hollow(u), u.style.borderColor = css('--mute'), u.style.borderStyle = 'dashed') : fill(u, css('--acc')); } else { hollow(u); u.style.borderStyle = 'solid'; } });
+    this.u.forEach((u, i) => { if (t > .6 + i * .12) fill(u, css('--acc')); else hollow(u); });
   } },
 };
 

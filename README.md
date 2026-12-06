@@ -16,7 +16,7 @@ Every square and dot below is one real run from the linked repo.
 <a href="https://github.com/RajivRanganath/ledgerguard">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ledger-dark.gif">
-  <img src="assets/ledger-light.gif" width="100%" alt="LedgerGuard: without the Evidence Gate, AI investigators would close 25 of 30 wrong cases; with it, 0.">
+  <img src="assets/ledger-light.gif" width="100%" alt="LedgerGuard: without the checker, AI closed 25 of 30 wrong cases; with it, 0.">
 </picture>
 </a>
 
@@ -30,14 +30,14 @@ Every square and dot below is one real run from the linked repo.
 <a href="https://github.com/RajivRanganath/Short-Arc-Space-Object-Tracking">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/orbit-dark.gif">
-  <img src="assets/orbit-light.gif" width="100%" alt="Orbit Guard: JPDA beats GNN by 6.7 points in heavy clutter and matched better on 94 of 95 seeds.">
+  <img src="assets/orbit-light.gif" width="100%" alt="Orbit Guard: JPDA linked 6.7 points more radar returns to tracks than GNN in heavy clutter (94 of 95 runs), though half were fake blips.">
 </picture>
 </a>
 
 <a href="https://github.com/RajivRanganath/recallrelay">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/recall-dark.gif">
-  <img src="assets/recall-light.gif" width="100%" alt="RecallRelay: 20 of 22 label fields read correctly on unseen photos.">
+  <img src="assets/recall-light.gif" width="100%" alt="RecallRelay: 0 refunds approved for products outside the recall across 12 unseen label photos.">
 </picture>
 </a>
 
