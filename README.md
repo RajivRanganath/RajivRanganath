@@ -1,45 +1,48 @@
-# Hi, I'm Rajiv 👋
+### Rajiv Ranganath
 
-**Final-year CS student building AI agents, applied ML, and automation for finance & ops.**
+I build AI systems and then check whether they actually work: preregistered experiments, hidden checks, and gates that stop a model from closing anything it cannot prove.
 
-I like systems where an AI *proposes* and something deterministic *proves* — verified evidence over plausible explanations. Most of what's here is either an agentic/ML system with a real evaluation harness, or an automation pipeline with a human in the loop.
+Final-year CS student in Bengaluru. SDE intern at IDEN Systems; previously AI research intern at IIT Kharagpur.
 
-## 🔭 Featured
+[Portfolio](https://rajivranganath.github.io) · [Cold Handover site](https://rajivranganath.github.io/cold-handover/)
 
-| Project | What it is | Stack |
-|---|---|---|
-| [**ledgerguard**](https://github.com/RajivRanganath/ledgerguard) | Self-verifying AI finance controller: deterministic settlement reconciliation plus an *Evidence Gate* that re-proves every LLM hypothesis before an exception can close. Built for the Razorpay AI Buildathon. | Python · FastAPI · LLM providers · pytest |
-| [**FinalYearProject-MARL**](https://github.com/RajivRanganath/FinalYearProject-MARL) | Cooperative multi-agent RL (IQL / VDN / QMIX / MAPPO / IPPO) vs. adaptive heuristics for energy-harvesting sensor scheduling. Preregistered, seed-locked experiments: a simple heuristic wins at 4 nodes, and QMIX overtakes it at 32 nodes. | Python · PyTorch · PettingZoo · ONNX |
-| [**agencydesk**](https://github.com/RajivRanganath/agencydesk) | Multi-tenant agency/client project management platform with auth, intake, comments, files and notifications. | FastAPI · SQLAlchemy · Alembic · PostgreSQL · Node |
-| [**Short-Arc-Space-Object-Tracking**](https://github.com/RajivRanganath/Short-Arc-Space-Object-Tracking) | *Orbit Guard AI* — real-time space-debris tracking: GNN/JPDA data association, EKF orbit determination, SGP4 propagation, 3D mission-control UI. | Python · FastAPI WebSockets · React · Three.js |
-| [**Agent_assignment**](https://github.com/RajivRanganath/Agent_assignment) | Next.js agent console whose protocol engine lives outside React — sequence buffering, heartbeats, reconnect/resume, chaos-mode tested. | TypeScript · Next.js · WebSockets · Docker |
-| [**RPA-project**](https://github.com/RajivRanganath/RPA-project) | Industrial incident response & predictive-maintenance automation: sensor telemetry → work orders → supervisor approval → closed-loop verification. | UiPath · Node-RED · MQTT |
+---
 
-## 🧪 Also on the shelf
+#### Selected work
 
-- [**resume_extractor**](https://github.com/RajivRanganath/resume_extractor) — rule-based, fully local PDF/DOCX resume parser, no LLM calls
-- [**composio-100-app-toolkit-research**](https://github.com/RajivRanganath/composio-100-app-toolkit-research) — readiness study of 100 SaaS apps for agent toolkits, with a reproducible evidence pipeline
-- [**NLP-Project**](https://github.com/RajivRanganath/NLP-Project) — plagiarism & paraphrase dashboard (TF-IDF + SentenceTransformers), [live on Streamlit](https://nlp-project-dkpqfn4ivbr3mfjjkb9h6m.streamlit.app/)
-- [**Virtual-Power-Plant**](https://github.com/RajivRanganath/Virtual-Power-Plant) — simulation of solar/wind/storage DER aggregation
+**[FinalYearProject-MARL](https://github.com/RajivRanganath/FinalYearProject-MARL)** · Python, PyTorch, PettingZoo
+Cooperative multi-agent RL (IQL, VDN, QMIX, MAPPO) against simple rules for energy-harvesting sensor scheduling. Preregistered and seed-locked. A threshold rule beats every learned policy at 4 nodes; QMIX overtakes it at 32 nodes (+47.1 reward, 95% CI 37.3 to 56.8, 30 of 30 seeds).
 
-## 🛠️ Tools I reach for
+**[ledgerguard](https://github.com/RajivRanganath/ledgerguard)** · Python, FastAPI
+Settlement reconciliation where an Evidence Gate re-proves every AI hypothesis before an exception can close. Without the gate, investigators auto-closed 25 of 30 wrong-linkage attempts; with it, 0.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
-![UiPath](https://img.shields.io/badge/UiPath-FA4616?style=flat&logo=uipath&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
-![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat&logo=jenkins&logoColor=white)
+**[cold-handover](https://github.com/RajivRanganath/cold-handover)** · Python
+Can a fresh AI agent take over a project using only what was left behind? 4 tasks, 20 attempts, hidden checks it could not see. All 20 passed. [Live demo](https://rajivranganath.github.io/cold-handover/ledgerguard/).
 
-## 📊 Stats
+**[recallrelay](https://github.com/RajivRanganath/recallrelay)** · Python, PayPal sandbox
+Recall refunds that survive a lost payment response: idempotent retries, verified webhooks with read-back, and AI that proposes while a person approves. [Demo video](https://youtu.be/DYouuKzh0PM).
 
-<p>
-  <img height="160" src="https://github-readme-stats.vercel.app/api?username=RajivRanganath&show_icons=true&hide_border=true&theme=default" alt="GitHub stats" />
-  <img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=RajivRanganath&layout=compact&hide_border=true&theme=default" alt="Top languages" />
-</p>
+**[Orbit Guard](https://github.com/RajivRanganath/Short-Arc-Space-Object-Tracking)** · Python, FastAPI, Three.js
+Space-debris tracking with GNN and JPDA association, EKF orbit determination and SGP4 propagation. In a seeded rerun under heavy clutter, JPDA beats GNN by 6.7 points (95% CI 5.9 to 7.4).
+
+**[Agent_assignment](https://github.com/RajivRanganath/Agent_assignment)** · TypeScript, Next.js
+Agent console whose WebSocket protocol engine lives outside React: sequence buffering, heartbeats, reconnect and resume, tested in chaos mode.
+
+#### Also
+
+[agencydesk](https://github.com/RajivRanganath/agencydesk) (multi-tenant project management, FastAPI) ·
+[RPA-project](https://github.com/RajivRanganath/RPA-project) (UiPath and Node-RED incident automation) ·
+[resume_extractor](https://github.com/RajivRanganath/resume_extractor) (local resume parser, no LLM) ·
+[composio research](https://github.com/RajivRanganath/composio-100-app-toolkit-research) (100 SaaS apps rated for agent toolkits) ·
+[NLP-Project](https://github.com/RajivRanganath/NLP-Project) ([live](https://nlp-project-dkpqfn4ivbr3mfjjkb9h6m.streamlit.app/))
+
+#### Tools
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
