@@ -30,6 +30,7 @@ jobs:
         run: |
           sed -i 's|\(<svg[^>]*>\)|\1<rect x="-500" y="-500" width="3000" height="2000" fill="#f1f2f4"/>|' dist/snake-light.svg
           sed -i 's|\(<svg[^>]*>\)|\1<rect x="-500" y="-500" width="3000" height="2000" fill="#0d1014"/>|' dist/snake-dark.svg
+          sed -i 's|viewBox="-16 -32 880 192" width="880" height="192"|viewBox="-61 -60 970 248" width="970" height="248"|' dist/snake-*.svg
       - uses: crazy-max/ghaction-github-pages@v5
         with: {target_branch: output, build_dir: dist}
         env: {GITHUB_TOKEN: "${{ github.token }}"}
