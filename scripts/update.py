@@ -54,17 +54,24 @@ def header(p, y, label, note):
     lx = PAD + (len(label) + 1) * CW
     nx = W - PAD - (len(note) + 1) * CW
     return (t(PAD, y, label, p["acc"]) + t(W - PAD, y, note, p["mute"], "end") +
-            f'<line x1="{lx:.0f}" x2="{nx:.0f}" y1="{y - 6}" y2="{y - 6}" stroke="{p["line"]}" stroke-width="1.5"/>')
+            f'<line class="draw" pathLength="1" x1="{lx:.0f}" x2="{nx:.0f}" y1="{y - 6}" y2="{y - 6}" stroke="{p["line"]}" stroke-width="1.5"/>')
 
 
-def svg(p, h, body):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}">'
+MOTION = ("<style>.r{animation:in .6s cubic-bezier(.33,1,.68,1) both}@keyframes in{from{opacity:0;transform:translateY(8px)}}"
+          ".draw{stroke-dasharray:1;animation:draw 1.2s cubic-bezier(.33,1,.68,1) both}@keyframes draw{from{stroke-dashoffset:1}}"
+          "@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>")
+
+
+def svg(p, h, parts):
+    """parts: list of svg snippets; each one fades up in turn once when the image loads (no loop, so it stays calm)."""
+    body = "".join(f'<g class="r" style="animation-delay:{i * .045:.2f}s">{s}</g>' for i, s in enumerate(parts))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}">{MOTION}'
             f'<rect width="100%" height="100%" fill="{p["bg"]}"/>'
             f'<g font-family="{FONT}" font-size="{FS}" xml:space="preserve">{body}</g></svg>\n')
 
 
 def work(p):
-    return svg(p, 92, header(p, 58, "01 work", "every square and dot below is one real run from the linked repo"))
+    return svg(p, 92, [header(p, 58, "01 work", "every square and dot below is one real run from the linked repo")])
 
 
 ABOUT = [("about", None), ("Role", "SDE Intern @ IDEN Systems"), ("Studying", "B.E. CSE, BNMIT Bengaluru"),
@@ -101,7 +108,7 @@ def now_panel(p):
             out.append(f'<text x="{x}" y="{y}"><tspan fill="{p["mute"]}">{escape(key)} </tspan><tspan fill="{p["line"]}">{dots}</tspan> '
                        f'<tspan fill="{p["acc"] if len(row) > 2 else p["ink"]}">{escape(val)}</tspan></text>')
         y += LH
-    return svg(p, max(left_h, y) + 30, "".join(out))
+    return svg(p, max(left_h, y) + 30, out)
 
 
 for theme, p in PALETTE.items():

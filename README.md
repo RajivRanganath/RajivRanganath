@@ -1,7 +1,7 @@
 <a href="https://github.com/RajivRanganath/FinalYearProject-MARL">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.gif">
-  <img src="assets/hero-light.gif" width="100%" alt="Rajiv Ranganath. I build AI systems and make them prove their answers. Chart: QMIX minus the default rule goes -44.9, -4.2, +10.3, +47.1, +114.4 at 4, 8, 16, 32, 64 sensors.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Rajiv Ranganath. I build AI systems and make them prove their answers. Chart: QMIX minus the default rule goes -44.9, -4.2, +10.3, +47.1, +114.4 at 4, 8, 16, 32, 64 sensors.">
 </picture>
 </a>
 
@@ -14,29 +14,29 @@
 
 <a href="https://github.com/RajivRanganath/ledgerguard">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ledger-dark.gif">
-  <img src="assets/ledger-light.gif" width="100%" alt="LedgerGuard: without the checker, AI closed 25 of 30 wrong cases; with it, 0.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ledger-dark.svg">
+  <img src="assets/ledger-light.svg" width="100%" alt="LedgerGuard: without the checker, AI closed 25 of 30 wrong cases; with it, 0.">
 </picture>
 </a>
 
 <a href="https://github.com/RajivRanganath/cold-handover">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/handover-dark.gif">
-  <img src="assets/handover-light.gif" width="100%" alt="Cold Handover: a fresh AI agent passed hidden checks on 20 of 20 attempts across 4 tasks.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/handover-dark.svg">
+  <img src="assets/handover-light.svg" width="100%" alt="Cold Handover: a fresh AI agent passed hidden checks on 20 of 20 attempts across 4 tasks.">
 </picture>
 </a>
 
 <a href="https://github.com/RajivRanganath/Short-Arc-Space-Object-Tracking">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/orbit-dark.gif">
-  <img src="assets/orbit-light.gif" width="100%" alt="Orbit Guard: JPDA linked 6.7 points more radar returns to tracks than GNN in heavy clutter (94 of 95 runs), though half were fake blips.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/orbit-dark.svg">
+  <img src="assets/orbit-light.svg" width="100%" alt="Orbit Guard: JPDA linked 6.7 points more radar returns to tracks than GNN in heavy clutter (94 of 95 runs), though half were fake blips.">
 </picture>
 </a>
 
 <a href="https://github.com/RajivRanganath/recallrelay">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/recall-dark.gif">
-  <img src="assets/recall-light.gif" width="100%" alt="RecallRelay: 0 refunds approved for products outside the recall across 12 unseen label photos.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/recall-dark.svg">
+  <img src="assets/recall-light.svg" width="100%" alt="RecallRelay: 0 refunds approved for products outside the recall across 12 unseen label photos.">
 </picture>
 </a>
 
