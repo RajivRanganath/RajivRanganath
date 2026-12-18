@@ -1,22 +1,11 @@
-name: refresh profile
+name: refresh snake
 on:
   schedule: [{cron: "17 */6 * * *"}]
   workflow_dispatch:
-  push: {branches: [master], paths: [scripts/**, .github/workflows/**]}
+  push: {branches: [master], paths: [.github/workflows/**]}
 permissions: {contents: write}
 concurrency: refresh
 jobs:
-  card-and-latest:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: python3 scripts/update.py
-        env: {GH_TOKEN: "${{ github.token }}"}
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/work-*.svg assets/now-*.svg
-          git diff --cached --quiet || (git commit -m "Refresh now panel" && git push)
   snake:
     runs-on: ubuntu-latest
     steps:
@@ -24,13 +13,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake-light.svg?color_snake=#ff4f1a&color_dots=#e3e6ea,#ffcbb8,#ff9e7a,#ff7040,#ff4f1a
-            dist/snake-dark.svg?color_snake=#ff5a26&color_dots=#1a1f26,#5c2a19,#97391b,#d04a20,#ff5a26
-      - name: Paint the poster background behind the snake
-        run: |
-          sed -i 's|\(<svg[^>]*>\)|\1<rect x="-500" y="-500" width="3000" height="2000" fill="#f1f2f4"/>|' dist/snake-light.svg
-          sed -i 's|\(<svg[^>]*>\)|\1<rect x="-500" y="-500" width="3000" height="2000" fill="#0d1014"/>|' dist/snake-dark.svg
-          sed -i 's|viewBox="-16 -32 880 192" width="880" height="192"|viewBox="-61 -60 970 248" width="970" height="248"|' dist/snake-*.svg
+            dist/snake-light.svg?color_snake=#c2741c&color_dots=#ebedf0,#f3dfc6,#e6bf90,#d59a56,#c2741c
+            dist/snake-dark.svg?color_snake=#e0ae6c&color_dots=#161b22,#49381f,#7a5d35,#ad854f,#e0ae6c
       - uses: crazy-max/ghaction-github-pages@v5
         with: {target_branch: output, build_dir: dist}
         env: {GITHUB_TOKEN: "${{ github.token }}"}
